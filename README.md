@@ -103,6 +103,14 @@ On Mac M1/M2/M3/M4 devices, you can explicitly specify the environment variable 
 PYTORCH_ENABLE_MPS_FALLBACK=1 python run-your-kokoro-script.py
 ```
 
+### Intel GPU (XPU)
+
+On systems with Intel GPUs (e.g. Arc, integrated Meteor Lake), use PyTorch 2.5+ with native XPU support (or Intel’s torch-xpu wheel). You can pass `device='xpu'` explicitly, or leave `device=None` and the pipeline will auto-select XPU when available (after CUDA, before MPS). Ensure Intel GPU drivers and oneAPI are set up as required by your PyTorch build.
+
+```py
+pipeline = KPipeline(lang_code='a', device='xpu')
+```
+
 ### Conda Environment
 Use the following conda `environment.yml` if you're facing any dependency issues.
 ```yaml
